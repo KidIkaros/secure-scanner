@@ -1,0 +1,21 @@
+[package]
+release = true
+tag = true
+push = true
+publish = false
+
+[workspace]
+shared_version = true
+
+[changelog]
+body = """
+## [{{ version }}] - {{ date }}
+
+{% for group, commits in commits | group_by(attribute="group") %}
+### {{ group | upper_first }}
+{% for commit in commits %}
+- {% if commit.scope %}**{{ commit.scope }}:** {% endif %}{{ commit.message | upper_first | trim }}\
+{% if commit.github.username %} by @{{ commit.github.username }}{%- endif -%}
+{% endfor %}
+{% endfor %}
+"""

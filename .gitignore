@@ -1,0 +1,4 @@
+/target/
+**/target/
+.yara-rules/
+*.json.bak

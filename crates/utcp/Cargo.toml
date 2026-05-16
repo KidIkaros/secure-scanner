@@ -1,0 +1,13 @@
+[package]
+name = "scanner-utcp"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "UTCP server for AI agent integration"
+
+[dependencies]
+scanner-core = { workspace = true }
+scanner-crypto = { workspace = true }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+hex = { workspace = true }
